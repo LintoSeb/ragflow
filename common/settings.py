@@ -30,7 +30,7 @@ import rag.utils.infinity_conn
 import rag.utils.ob_conn
 import rag.utils.opensearch_conn
 from rag.utils.azure_sas_conn import RAGFlowAzureSasBlob
-from rag.utils.azure_spn_conn import RAGFlowAzureSpnBlob
+from rag.utils.azure_spn_conn_blob import RAGFlowBayaanAzureSpnBlob
 from rag.utils.gcs_conn import RAGFlowGCS
 from rag.utils.minio_conn import RAGFlowMinio
 from rag.utils.opendal_conn import OpenDALStorage
@@ -153,7 +153,7 @@ def _get_or_create_secret_key():
 class StorageFactory:
     storage_mapping = {
         Storage.MINIO: RAGFlowMinio,
-        Storage.AZURE_SPN: RAGFlowAzureSpnBlob,
+        Storage.AZURE_SPN: RAGFlowBayaanAzureSpnBlob,
         Storage.AZURE_SAS: RAGFlowAzureSasBlob,
         Storage.AWS_S3: RAGFlowS3,
         Storage.OSS: RAGFlowOSS,
