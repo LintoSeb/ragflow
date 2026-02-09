@@ -129,6 +129,7 @@ class RedisDB:
                 "port": int(self.config.get("host", ":6379").split(":")[1]),
                 "db": int(self.config.get("db", 1)),
                 "decode_responses": True,
+                "ssl": True
             }
             username = self.config.get("username")
             if username:
