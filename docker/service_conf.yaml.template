@@ -39,23 +39,23 @@ oceanbase:
     host: '${OCEANBASE_HOST:-oceanbase}'
     port: ${OCEANBASE_PORT:-2881}
 redis:
-  db: 1
+  db: 0
   username: '${REDIS_USERNAME:-}'
   password: '${REDIS_PASSWORD:-infini_rag_flow}'
-  host: '${REDIS_HOST:-redis}:6379'
+  host: '${REDIS_HOST:-redis}:${REDIS_PORT}'
 user_default_llm:
   default_models:
     embedding_model:
       api_key: 'xxx'
       base_url: 'http://${TEI_HOST}:80'
-# postgres:
-#   name: '${POSTGRES_DBNAME:-rag_flow}'
-#   user: '${POSTGRES_USER:-rag_flow}'
-#   password: '${POSTGRES_PASSWORD:-infini_rag_flow}'
-#   host: '${POSTGRES_HOST:-postgres}'
-#   port: 5432
-#   max_connections: 100
-#   stale_timeout: 30
+postgres:
+  name: '${POSTGRES_DBNAME:-rag_flow}'
+  user: '${POSTGRES_USER:-rag_flow}'
+  password: '${POSTGRES_PASSWORD:-infini_rag_flow}'
+  host: '${POSTGRES_HOST:-postgres}'
+  port: 5432
+  max_connections: 100
+  stale_timeout: 30
 # s3:
 #   access_key: 'access_key'
 #   secret_key: 'secret_key'
@@ -76,13 +76,13 @@ user_default_llm:
 #   auth_type: 'sas'
 #   container_url: 'container_url'
 #   sas_token: 'sas_token'
-# azure:
-#   auth_type: 'spn'
-#   account_url: 'account_url'
-#   client_id: 'client_id'
-#   secret: 'secret'
-#   tenant_id: 'tenant_id'
-#   container_name: 'container_name'
+azure:
+  auth_type: '${AZURE_BLOB_AUTH_TYPE}'
+  account_url: '${AZURE_BLOB_ACCOUNT_URL}'
+  client_id: '${AZURE_BLOB_CLIENT_ID}'
+  secret: '${AZURE_BLOB_CLIENT_SECRET}'
+  tenant_id: '${AZURE_BLOB_TENANT_ID}'
+  container_name: '${AZURE_BLOB_CONTAINER_NAME}'
 # The OSS object storage uses the MySQL configuration above by default. If you need to switch to another object storage service, please uncomment and configure the following parameters.
 # opendal:
 #   scheme: 'mysql'  # Storage type, such as s3, oss, azure, etc.

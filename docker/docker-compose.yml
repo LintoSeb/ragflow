@@ -3,12 +3,11 @@ include:
 # To ensure that the container processes the locally modified `service_conf.yaml.template` instead of the one included in its image, you need to mount the local `service_conf.yaml.template` to the container.
 services:
   ragflow-cpu:
-    depends_on:
-      mysql:
-        condition: service_healthy
     profiles:
       - cpu
-    image: ${RAGFLOW_IMAGE}
+    build:
+      context: ..
+      dockerfile: Dockerfile
     # Example configuration to set up an MCP server:
     # command:
     #   - --enable-mcpserver
@@ -42,7 +41,9 @@ services:
       - ../history_data_agent:/ragflow/history_data_agent
       - ./service_conf.yaml.template:/ragflow/conf/service_conf.yaml.template
       - ./entrypoint.sh:/ragflow/entrypoint.sh
-    env_file: .env
+    env_file:
+      - .env
+      - .env.bayaan
     networks:
       - ragflow
     restart: unless-stopped
